@@ -3,7 +3,7 @@ import { BedDouble, ChevronRight, Coffee, Maximize2, ShieldCheck, Sparkles, User
 
 import type { AvailableRoom } from '@/entities/room';
 import type { SearchParams } from '@/entities/search';
-import { buildCheckoutUrl } from '@/features/reserve-room';
+import { buildRoomDetailsUrl } from '@/features/view-room';
 import { addDays, formatCurrency, formatShortDate, nightsBetween } from '@/shared/lib/dates/dates';
 import { t } from '@/shared/lib/i18n/dictionary';
 import { ButtonLink } from '@/shared/ui';
@@ -24,19 +24,22 @@ export function RoomCard({ room, search }: RoomCardProps) {
   const bedLabel = room.beds === 1 ? t('room.bed_one') : t('room.bed_other');
 
   return (
-      <article className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-line bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_60px_rgba(31,45,38,0.12)]">
-          <div className="relative aspect-[4/3] shrink-0 overflow-hidden bg-mist">
-              <Image
-                  fill
-                  priority={room.featured}
-                  alt={t(room.nameKey)}
-                  className="object-cover transition duration-700 group-hover:scale-[1.03]"
+    <article className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-line bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_60px_rgba(31,45,38,0.12)]">
+      <div className="relative aspect-[4/3] shrink-0 overflow-hidden bg-mist">
+        <Image
+          fill
+          priority={room.featured}
+          alt={t(room.nameKey)}
+          className="object-cover transition duration-700 group-hover:scale-[1.03]"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           src={room.image}
         />
         {room.featured ? (
           <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/92 px-3 py-1.5 text-xs font-bold text-ink shadow-sm backdrop-blur">
-            <Sparkles aria-hidden="true" size={13} />
+            <Sparkles
+              aria-hidden="true"
+              size={13}
+            />
             {t('room.featured')}
           </span>
         ) : null}
@@ -50,13 +53,25 @@ export function RoomCard({ room, search }: RoomCardProps) {
 
         <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-ink/80">
           <li className="flex items-center gap-1.5">
-            <Users aria-hidden="true" size={14} /> {t('room.sleeps', { count: room.capacity })}
+            <Users
+              aria-hidden="true"
+              size={14}
+            />{' '}
+            {t('room.sleeps', { count: room.capacity })}
           </li>
           <li className="flex items-center gap-1.5">
-            <Maximize2 aria-hidden="true" size={14} /> {t('room.size', { size: room.size })}
+            <Maximize2
+              aria-hidden="true"
+              size={14}
+            />{' '}
+            {t('room.size', { size: room.size })}
           </li>
           <li className="flex items-center gap-1.5">
-            <BedDouble aria-hidden="true" size={14} /> {t('room.bed', { count: room.beds, label: bedLabel })}
+            <BedDouble
+              aria-hidden="true"
+              size={14}
+            />{' '}
+            {t('room.bed', { count: room.beds, label: bedLabel })}
           </li>
         </ul>
 
@@ -64,15 +79,25 @@ export function RoomCard({ room, search }: RoomCardProps) {
 
         <div className="space-y-2.5 text-sm">
           <p className="flex items-start gap-2 text-forest">
-            <ShieldCheck aria-hidden="true" className="mt-0.5 shrink-0" size={16} />
+            <ShieldCheck
+              aria-hidden="true"
+              className="mt-0.5 shrink-0"
+              size={16}
+            />
             <span>{cancellation}</span>
           </p>
           <p className="flex items-center gap-2 text-ink/80">
-            <Coffee aria-hidden="true" size={16} />
+            <Coffee
+              aria-hidden="true"
+              size={16}
+            />
             {room.mealPlan === 'breakfast' ? t('room.breakfast') : t('room.roomOnly')}
           </p>
           <p className="flex items-center gap-2 text-ink/80">
-            <Wifi aria-hidden="true" size={16} />
+            <Wifi
+              aria-hidden="true"
+              size={16}
+            />
             {room.amenityKeys.map((key) => t(key)).join(' · ')}
           </p>
         </div>
@@ -89,9 +114,15 @@ export function RoomCard({ room, search }: RoomCardProps) {
               <p className="text-[0.68rem] text-muted">{t('room.perStay', { nights })}</p>
             </div>
           </div>
-          <ButtonLink className="mt-4 w-full" href={buildCheckoutUrl(room, search)} rel="noreferrer" target="_blank">
-            {t('room.reserve')}
-            <ChevronRight aria-hidden="true" size={16} />
+          <ButtonLink
+            className="mt-4 w-full"
+            href={buildRoomDetailsUrl(room.id, search)}
+          >
+            {t('room.details')}
+            <ChevronRight
+              aria-hidden="true"
+              size={16}
+            />
           </ButtonLink>
         </div>
       </div>

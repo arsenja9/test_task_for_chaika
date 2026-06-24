@@ -1,8 +1,6 @@
 import type { TranslationKey } from '@/shared/lib/i18n/dictionary';
 
-export type CancellationPolicy =
-  | { type: 'non-refundable' }
-  | { type: 'refundable'; refundableUntilDaysBefore: number };
+export type CancellationPolicy = { type: 'non-refundable' } | { type: 'refundable'; refundableUntilDaysBefore: number };
 
 export interface Room {
   id: string;

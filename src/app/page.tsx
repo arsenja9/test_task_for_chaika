@@ -33,7 +33,11 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             <div>
               <p className="font-display text-2xl tracking-wide">{t('nav.brand')}</p>
               <p className="mt-0.5 flex items-center gap-1 text-[0.65rem] tracking-[0.15em] text-white/65 uppercase">
-                <MapPin aria-hidden="true" size={11} /> {t('nav.location')}
+                <MapPin
+                  aria-hidden="true"
+                  size={11}
+                />{' '}
+                {t('nav.location')}
               </p>
             </div>
             <span className="rounded-full border border-white/25 px-4 py-2 text-xs font-semibold text-white/85">
@@ -52,7 +56,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       </section>
 
       <SearchForm initialSearch={search} />
-      <RoomList rooms={rooms} search={search} />
+      <RoomList
+        rooms={rooms}
+        search={search}
+      />
 
       <footer className="border-t border-line bg-white py-8">
         <div className="mx-auto flex w-[min(1180px,calc(100%-2rem))] flex-col gap-2 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">

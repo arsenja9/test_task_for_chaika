@@ -1,0 +1,7 @@
+.next/
+node_modules/
+.pnpm-store/
+coverage/
+tmp/
+pnpm-lock.yaml
+public/rooms/*.svg

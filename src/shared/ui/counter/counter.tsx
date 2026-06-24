@@ -26,7 +26,10 @@ export function Counter({ label, description, value, min, max, onChange }: Count
           type="button"
           onClick={() => onChange(value - 1)}
         >
-          <Minus aria-hidden="true" size={15} />
+          <Minus
+            aria-hidden="true"
+            size={15}
+          />
         </button>
         <output className="w-5 text-center text-sm font-semibold text-ink">{value}</output>
         <button
@@ -36,7 +39,10 @@ export function Counter({ label, description, value, min, max, onChange }: Count
           type="button"
           onClick={() => onChange(value + 1)}
         >
-          <Plus aria-hidden="true" size={15} />
+          <Plus
+            aria-hidden="true"
+            size={15}
+          />
         </button>
       </div>
     </div>

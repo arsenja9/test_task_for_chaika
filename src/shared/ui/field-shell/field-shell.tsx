@@ -15,7 +15,9 @@ export function FieldShell({ icon, label, children, className, invalid = false }
     <label
       className={cn(
         'flex min-h-18 items-center gap-3 rounded-2xl border bg-white px-4 transition focus-within:ring-3',
-        invalid ? 'border-error focus-within:ring-error/10' : 'border-line focus-within:border-sage focus-within:ring-sage/15',
+        invalid
+          ? 'border-error focus-within:ring-error/10'
+          : 'border-line focus-within:border-sage focus-within:ring-sage/15',
         className,
       )}
     >

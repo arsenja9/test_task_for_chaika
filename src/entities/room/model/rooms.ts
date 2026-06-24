@@ -52,6 +52,14 @@ const rooms: Room[] = [
   },
 ];
 
+export function getRoomById(roomId: string): Room | undefined {
+  return rooms.find((room) => room.id === roomId);
+}
+
+export function getRoomIds(): string[] {
+  return rooms.map((room) => room.id);
+}
+
 export function getAvailableRooms(search: SearchParams): AvailableRoom[] {
   const guests = search.guests.adults + search.guests.childAges.length;
   const requiredCapacity = Math.ceil(guests / search.guests.rooms);
@@ -64,4 +72,8 @@ export function getAvailableRooms(search: SearchParams): AvailableRoom[] {
       ...room,
       totalPrice: Math.round(room.basePricePerNight * nights * search.guests.rooms * weekendFactor),
     }));
+}
+
+export function getAvailableRoomById(roomId: string, search: SearchParams): AvailableRoom | undefined {
+  return getAvailableRooms(search).find((room) => room.id === roomId);
 }
